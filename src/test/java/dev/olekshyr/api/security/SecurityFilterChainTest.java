@@ -86,4 +86,16 @@ class SecurityFilterChainTest {
       .andExpect(status().isForbidden())
       .andExpect(content().string(""));
   }
+
+  @Test
+  void healthProbe_noHeader_passesAuth() throws Exception {
+    mockMvc
+      .perform(get("/actuator/health/readiness"))
+      .andExpect(status().isNotFound());
+  }
+
+  @Test
+  void otherActuatorEndpoint_noHeader_returns401() throws Exception {
+    mockMvc.perform(get("/actuator/env")).andExpect(status().isUnauthorized());
+  }
 }

@@ -123,6 +123,8 @@ Docker.
    | `OTLP_TRACING_ENDPOINT`, `OTLP_LOGGING_ENDPOINT`, `OTLP_METRICS_ENDPOINT` | no | Where to export telemetry; when unset, nothing is exported |
    | `TRACING_SAMPLING_RATE` | no | Trace sampling (default `0.1`) |
 
+   [`.env.example`](.env.example) lists them all, with the prod-only ones.
+
 2. Start the app. Spring Boot's Docker Compose support brings up PostgreSQL, Redis and
    Grafana from `compose.yaml` and wires the app to them:
 
@@ -162,6 +164,7 @@ docs/                              # project plan, blog plan, ERD, ADRs
 - [Blog implementation plan](docs/blog-implementation-plan.md): the agreed decisions and the phases
 - [Blog data model (ERD)](docs/erd-blog.md)
 - [Architecture decision records](docs/adr/README.md)
+- [Deploying the API](docs/deploy.md): Docker image, prod env vars, health check, Railway and Render setups
 - [Glossary](GLOSSARY.md): the domain terms the code uses
 
 ## Status
@@ -169,8 +172,8 @@ docs/                              # project plan, blog plan, ERD, ADRs
 **Done:** domain model and schema, public read API, admin write API, Redis caching,
 grouped OpenAPI docs, CI.
 
-**Next:** the first deployment (Dockerfile,
-managed Postgres and Redis), rate limiting on public routes, and connecting the
+**Next:** the first deployment (the Dockerfile and prod profile are ready, see
+[`docs/deploy.md`](docs/deploy.md)), rate limiting on public routes, and connecting the
 Next.js frontend.
 
 **Later:** filter by tag, site search (Postgres full-text), media uploads and cover

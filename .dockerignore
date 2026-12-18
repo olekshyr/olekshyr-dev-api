@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+.vscode
+.cursor
+.claude
+.serena
+target
+docs
+*.md
+.env
+*.env
+compose.yaml

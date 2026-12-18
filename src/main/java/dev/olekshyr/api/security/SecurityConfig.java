@@ -17,13 +17,15 @@ import org.springframework.util.Assert;
 @EnableWebSecurity
 public class SecurityConfig {
 
-  // TODO: restrict /actuator/health and /actuator/info to internal network only (e.g. nginx allow/deny or cloud firewall rule)
+  // Health stays open for the host's health checks (Railway calls it without a key).
+  // Only health is exposed, without component details; every other actuator path
+  // falls through to the public chain and needs the key.
   @Bean
   @Order(1)
   public SecurityFilterChain actuatorFilterChain(HttpSecurity http)
     throws Exception {
     http
-      .securityMatcher("/actuator/health", "/actuator/info")
+      .securityMatcher("/actuator/health", "/actuator/health/**")
       .csrf(AbstractHttpConfigurer::disable)
       .authorizeHttpRequests(r -> r.anyRequest().permitAll())
       .httpBasic(AbstractHttpConfigurer::disable)

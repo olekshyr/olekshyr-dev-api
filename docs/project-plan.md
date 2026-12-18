@@ -95,13 +95,13 @@ Applies to every surface: public pages, `/admin`, the REST API and infrastructur
 - [ ] **README:** purpose, architecture sketch, tech stack, prerequisites, how to run locally, env var table (names only), implemented vs planned.
 - [x] **CI runs the tests and checks:** `.github/workflows/maven.yml` runs `./mvnw -B verify`: the Testcontainers tests plus Spotless and SpotBugs (bound to `verify`). Still to do: a README badge.
 - [ ] **Dependabot or Renovate:** weekly Maven dependency PRs.
-- [ ] **Environment profiles:** `application-local.properties` / `application-prod.properties`; commit a `.env.example` documenting the required vars.
+- [x] **Environment profiles:** `application-prod.properties` (local runs use the defaults plus Docker Compose); `.env.example` documents the required vars.
 - [ ] **Logging conventions:** JSON at INFO in prod, plain text at DEBUG locally; trace IDs on every request; per-package levels; redaction of secrets.
-- [ ] **Dockerfile:** multi-stage build (Maven → distroless or slim Temurin/GraalVM), exposed port, health check.
+- [x] **Dockerfile:** multi-stage build (Maven on Temurin JDK 25 → Temurin JRE 25), port from `PORT`; the host probes `/actuator/health/readiness` ([deploy guide](deploy.md)).
 - [ ] **Database operations:** HikariCP pool config; backups (managed snapshots in prod, `pg_dump` locally); documented in the README.
 
 ### Deploy
-- [ ] Restrict actuator to health and info, with liveness and readiness probes (see the TODO in `SecurityConfig` about limiting them to the internal network).
+- [x] Restrict actuator to health, with liveness and readiness probes and no component details; health stays open for the host's checks.
 - [ ] Deploy the API (open decision #1) with managed Postgres and Redis; verify the health endpoint.
 - [ ] Validate the end-to-end blog read path against prod with a seeded published post.
 - [ ] **OpenAPI:** commit or publish the spec so the frontend can generate types from it.
